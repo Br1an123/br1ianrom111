@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Сайт с паролями</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: white;
+        text-align: center;
+    }
+    .page {
+        display: none;
+    }
+    .active {
+        display: block;
+    }
+
+    /* большое поле ввода */
+    input[type="password"] {
+        font-size: 22px;
+        padding: 10px 20px;
+        width: 250px;
+        border-radius: 8px;
+        border: 2px solid #ccc;
+    }
+
+    /* ----- ВТОРАЯ СТРАНИЦА С 6-ФОТО ----- */
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 15px;
+        width: 90%;
+        max-width: 1000px;
+        margin: 0 auto;
+        height: calc(100vh - 80px);
+        padding-top: 30px;
+    }
+    .grid img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: 0.2s;
+    }
+    .grid img:hover {
+        transform: scale(1.03);
+    }
+
+    /* ----- ТРЕТЬЯ СТРАНИЦА (СИНИЙ ФОН) ----- */
+    #page3 {
+        background: #003399; 
+        color: white;
+        height: 100vh;
+    }
+</style>
+</head>
+<body>
+
+<!-- ---------- СТРАНИЦА 1 (пароль 341) ---------- -->
+<div id="page1" class="page active">
+    <h1 style="margin-top:200px;">Пароль</h1>
+    <input id="pass1" type="password" placeholder="Введите пароль">
+    <br><br>
+    <button onclick="checkPass1()">Войти</button>
+</div>
+
+<!-- ---------- СТРАНИЦА 2 (6 фото, без подсказок) ---------- -->
+<div id="page2" class="page">
+    <h1>Выберите изображение</h1>
+
+    <div class="grid">
+        <img src="https://via.placeholder.com/400x300?text=1">
+        <img src="https://via.placeholder.com/400x300?text=2" onclick="goToSecret()">
+        <img src="https://via.placeholder.com/400x300?text=3">
+        <img src="https://via.placeholder.com/400x300?text=4">
+        <img src="https://via.placeholder.com/400x300?text=5">
+        <img src="https://via.placeholder.com/400x300?text=6">
+    </div>
+</div>
+
+<!-- ---------- СТРАНИЦА 3 (синий фон, нет подсказки) ---------- -->
+<div id="page3" class="page">
+    <h1 style="padding-top:200px;">Введите пароль</h1>
+    <input id="pass2" type="password" placeholder="Пароль?">
+    <br><br>
+    <button onclick="fakeCheck()">Проверить</button>
+</div>
+
+<script>
+function showPage(id) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function checkPass1() {
+    let p = document.getElementById("pass1").value;
+    if (p === "341") {
+        showPage("page2");
+    } else {
+        alert("Неверный пароль!");
+    }
+}
+
+function goToSecret() {
+    showPage("page3");
+}
+
+function fakeCheck() {
+    alert("Неверный пароль.");
+}
+</script>
+
+</body>
+</html>
